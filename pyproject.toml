@@ -1,7 +1,7 @@
 [project]
 name = "prodplanner"
 authors = [
-    { name = "Marsbazaar.com", email = "team@octoadvisory.com"}
+    { name = "OCTO", email = "team@octoadvisory.com"}
 ]
 description = "The process moves from a single-transaction, manual-entry model to an automated, bulk-processing model on a custom monitoring page."
 requires-python = ">=3.10"
