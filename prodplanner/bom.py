@@ -363,10 +363,9 @@ def create_bom(doc):
                 nos = item.get('nos') or 1
                 raw_material = item.get('raw_material')
 
-                required_operations = []
-                for op_key, op_name in operation_fields.items():
-                    if item.get(op_key, 0):
-                        required_operations.append(op_name)
+                required_operations = [
+				    name for key, name in operation_fields.items() if item.get(key)
+				] or list(operation_fields.values())
 
                 # Check for existing BOM
                 components = [{"item_code": raw_material, "qty": float(nos)}]
@@ -416,13 +415,15 @@ def create_bom(doc):
                             for _ in range(item.get(operation_key, 0)):
                                 new_bom.append("operations", {
                                     "operation": operation_name,
-                                    "workstation":  frappe.db.get_value("Operation", operation_name, "workstation")
+                                    "workstation":  frappe.db.get_value("Operation", operation_name, "workstation"),
+									"time_in_mins": 1  # added
                                 })
                 else:
                     for operation_name in operation_fields.values():
                         new_bom.append("operations", {
                             "operation": operation_name,
-                            "workstation": frappe.db.get_value("Operation", operation_name, "workstation")
+                            "workstation": frappe.db.get_value("Operation", operation_name, "workstation"),
+							"time_in_mins": 1  # added
                         })
 
                 new_bom.insert()
